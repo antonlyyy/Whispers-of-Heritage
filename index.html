@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPM English: Warisan & Tradisi Malaysia (Form 5)</title>
+  <!-- Gabungan Fon Klasik & Mudah Dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wood-dark: #2c1608;
+      --wood-mid: #4a2511;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --parchment: #fbf5e6;
+      --parchment-dark: #f2e4c6;
+      --batik-indigo: #1e2d4a;
+      --batik-maroon: #6b1d1d;
+      --text-ink: #24170e;
+      --text-muted: #5c4332;
+      --success-bg: #e3f5e8;
+      --success-text: #14532d;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --error-bg: #fee2e2;
+      --error-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      overflow-x: hidden;
+      /* Latar Belakang Corak Batik Campuran (Kawung + Bunga + Tekstur Antik) */
+      background-color: #1f140d;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 196, 86, 0.22), transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='kawung'%3E%3Cellipse cx='40' cy='20' rx='10' ry='18' fill='none' stroke='%23d4af37' stroke-width='1.2' opacity='0.22'/%3E%3Cellipse cx='40' cy='60' rx='10' ry='18' fill='none' stroke='%23d4af37' stroke-width='1.2' opacity='0.22'/%3E%3Cellipse cx='20' cy='40' rx='18' ry='10' fill='none' stroke='%23d4af37' stroke-width='1.2' opacity='0.22'/%3E%3Cellipse cx='60' cy='40' rx='18' ry='10' fill='none' stroke='%23d4af37' stroke-width='1.2' opacity='0.22'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23d4af37' opacity='0.28'/%3E%3C/g%3E%3Cg id='bunga'%3E%3Ccircle cx='120' cy='120' r='16' fill='none' stroke='%23c86d51' stroke-width='1.3' stroke-dasharray='3 3' opacity='0.28'/%3E%3Cpath d='M120 96 C126 108, 126 114, 120 120 C114 114, 114 108, 120 96 Z' fill='%23d4af37' opacity='0.2'/%3E%3Cpath d='M120 144 C126 132, 126 126, 120 120 C114 126, 114 132, 120 144 Z' fill='%23d4af37' opacity='0.2'/%3E%3Cpath d='M96 120 C108 114, 114 114, 120 120 C114 126, 108 126, 96 120 Z' fill='%23d4af37' opacity='0.2'/%3E%3Cpath d='M144 120 C132 114, 126 114, 120 120 C126 126, 132 126, 144 120 Z' fill='%23d4af37' opacity='0.2'/%3E%3Ccircle cx='120' cy='120' r='5' fill='%23c86d51' opacity='0.35'/%3E%3C/g%3E%3C/defs%3E%3Crect width='160' height='160' fill='%2323150c'/%3E%3Cuse href='%23kawung' x='0' y='0'/%3E%3Cuse href='%23kawung' x='80' y='0'/%3E%3Cuse href='%23kawung' x='0' y='80'/%3E%3Cuse href='%23bunga' x='0' y='0'/%3E%3Cuse href='%23bunga' x='-80' y='-80'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23f3e5ab' opacity='0.2'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23f3e5ab' opacity='0.2'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23f3e5ab' opacity='0.2'/%3E%3C/svg%3E");
+    }
+
+    /* Hiasan Wayang Kulit Bergerak di Kiri & Kanan Skrin */
+    .wayang-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .wayang-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      width: 230px;
+      opacity: 0.42;
+      transform-origin: bottom center;
+      animation: wayangDanceLeft 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 190, 70, 0.45));
+    }
+
+    .wayang-right {
+      position: absolute;
+      bottom: -15px;
+      right: -20px;
+      width: 230px;
+      opacity: 0.42;
+      transform-origin: bottom center;
+      animation: wayangDanceRight 6.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 190, 70, 0.45));
+    }
+
+    @keyframes wayangDanceLeft {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(5deg) translateY(-10px); }
+    }
+
+    @keyframes wayangDanceRight {
+      0%, 100% { transform: scaleX(-1) rotate(-4deg) translateY(0px); }
+      50% { transform: scaleX(-1) rotate(5deg) translateY(-12px); }
+    }
+
+    /* Kontena Utama Ala Manuskrip / Papan Kayu Berukir */
+    .app-container {
+      width: 100%;
+      max-width: 850px;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(rgba(139, 90, 43, 0.08) 1px, transparent 0),
+        linear-gradient(to bottom, #fdf8ed, #f4e6c8);
+      background-size: 22px 22px, 100% 100%;
+      border-radius: 18px;
+      border: 4px solid var(--gold);
+      box-shadow:
+        0 0 0 4px var(--wood-dark),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header Klasik dengan Pelita Minyak Tanah */
+    .header {
+      background: linear-gradient(135deg, var(--wood-dark) 0%, var(--batik-maroon) 50%, var(--wood-dark) 100%);
+      color: var(--gold-light);
+      padding: 18px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #ffdf85;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.5px;
+    }
+
+    .header-sub {
+      font-family: 'Lora', serif;
+      font-size: 0.85rem;
+      color: #f3e5ab;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Animasi Api Pelita Minyak */
+    .pelita-flame {
+      transform-origin: center bottom;
+      animation: flickerFlame 1.4s infinite alternate ease-in-out;
+    }
+
+    .pelita-glow {
+      animation: pulseGlow 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 0.95) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.06) rotate(-1deg); opacity: 0.9; }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.45; r: 16; }
+      100% { opacity: 0.85; r: 21; }
+    }
+
+    .badge {
+      background: linear-gradient(to bottom, #d4af37, #aa8220);
+      color: #1f1106;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #fff3c4;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    /* Jalur Pemisah Motif Batik */
+    .batik-divider {
+      height: 14px;
+      width: 100%;
+      margin: 14px 0 20px 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='14' viewBox='0 0 40 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 7 Q10 0, 20 7 T40 7' fill='none' stroke='%239a6b26' stroke-width='1.6' opacity='0.55'/%3E%3Ccircle cx='20' cy='7' r='2.5' fill='%236b1d1d' opacity='0.7'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Login Screen */
+    .login-box {
+      text-align: center;
+      max-width: 500px;
+      margin: 10px auto;
+    }
+
+    .login-box h2 {
+      margin-top: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--batik-maroon);
+    }
+
+    .rules-list {
+      text-align: left;
+      background: rgba(255, 250, 238, 0.85);
+      border: 1.5px solid #c9a66b;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-family: 'Lora', serif;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      box-shadow: inset 0 0 12px rgba(180, 130, 60, 0.12);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #b88b4a;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      background: #fffdf8;
+      color: var(--text-ink);
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--batik-maroon);
+      box-shadow: 0 0 0 3px rgba(107, 29, 29, 0.15);
+    }
+
+    .btn {
+      background: linear-gradient(to bottom, #7c2424, #521313);
+      color: #ffeaad;
+      border: 2px solid var(--gold);
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 10px rgba(44, 22, 8, 0.25);
+      transition: transform 0.12s, filter 0.2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      background: #9e8c7a;
+      border-color: #bfa992;
+      color: #f4ece1;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-next {
+      background: linear-gradient(to bottom, #1e3a5f, #13253d);
+      color: #ffeaad;
+      margin-left: auto;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .attempt-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--batik-indigo);
+      color: #ffeaad;
+      border: 1px solid var(--gold);
+      font-weight: 700;
+    }
+
+    .attempt-pill.last-try {
+      background: #92400e;
+      color: #fef3c7;
+      animation: pulseWarn 1s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2cfa9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid #c2a36b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--batik-maroon), var(--gold));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Petikan Bacaan (Reading Passage) */
+    .passage-box {
+      background: #fffaf0;
+      border: 1.5px solid #c89d54;
+      border-left: 6px solid var(--batik-maroon);
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2b1b10;
+      box-shadow: 0 4px 12px rgba(92, 67, 50, 0.08);
+    }
+
+    .passage-box h3 {
+      margin: 0 0 10px 0;
+      font-family: 'Playfair Display', serif;
+      color: var(--batik-maroon);
+      font-size: 1.15rem;
+    }
+
+    /* Tag & Soalan */
+    .q-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: #ebd8b7;
+      color: #4a2e16;
+      border: 1px solid #c9a66b;
+    }
+
+    .tag.skill {
+      background: var(--batik-indigo);
+      color: #ffeaad;
+      border-color: var(--batik-indigo);
+    }
+
+    .question-text {
+      font-family: 'Lora', serif;
+      font-size: 1.16rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      color: #1f1209;
+    }
+
+    /* Pilihan Jawapan */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      border: 2px solid #cbb082;
+      border-radius: 10px;
+      background: #fffdf9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text-ink);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--batik-maroon);
+      background: #fdf3e1;
+      transform: translateX(3px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--batik-maroon);
+      background: #fae8c8;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--batik-maroon);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.88;
+    }
+
+    /* Matching Grid */
+    .matching-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      background: #fffaf0;
+      border: 1.5px solid #cbb082;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-family: 'Lora', serif;
+      font-size: 0.98rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #b88b4a;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      background: #fffdf9;
+      color: var(--text-ink);
+    }
+
+    /* Kotak Maklum Balas */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback-box.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1.5px solid #4ade80;
+    }
+
+    .feedback-box.warning {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid #f59e0b;
+    }
+
+    .feedback-box.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1.5px solid #f87171;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    /* Papan Markah (Leaderboard) */
+    .score-summary {
+      text-align: center;
+      background: linear-gradient(to bottom, #fdf3dc, #f5e2ba);
+      border: 2px solid var(--gold);
+      padding: 22px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--batik-maroon);
+      margin: 6px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: #fffdf8;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #cbb082;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2cfa9;
+    }
+
+    th {
+      background: var(--wood-dark);
+      color: #ffeaad;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tr.current-user {
+      background: #fde68a;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .wayang-left, .wayang-right {
+        width: 140px;
+        opacity: 0.25;
+      }
+      .matching-row {
+        grid-template-columns: 1fr;
+      }
+      .header h1 {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PENTAS BAYANG WAYANG KULIT BERGERAK -->
+  <div class="wayang-stage" aria-hidden="true">
+    <!-- Watak Wayang Kulit Kiri -->
+    <svg class="wayang-left" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cahaya Kelir di Belakang Wayang -->
+      <circle cx="110" cy="170" r="95" fill="rgba(255, 200, 90, 0.16)" />
+      <!-- Batang Pemegang (Cempurit) -->
+      <rect x="106" y="210" width="6" height="130" fill="#120904" />
+      <path d="M150 185 Q175 240 165 340" stroke="#120904" stroke-width="4" fill="none" />
+      <!-- Siluet Watak Wayang Kulit Tradisional -->
+      <g fill="#160b05" stroke="#d4af37" stroke-width="1.2">
+        <!-- Mahkota / Tanjak Berukir -->
+        <path d="M92 75 C82 55, 95 32, 118 22 C114 40, 125 48, 134 45 C128 58, 132 68, 124 78 Z" />
+        <circle cx="105" cy="48" r="3" fill="#d4af37" />
+        <!-- Kepala & Profil Muka Klasik -->
+        <path d="M94 76 L124 76 L134 90 L123 96 L126 104 L112 112 L94 104 Z" />
+        <!-- Badan & Bahu Berukir -->
+        <path d="M84 115 Q110 106 136 115 L144 155 L125 175 L92 175 L78 150 Z" />
+        <!-- Kain Samping & Keris -->
+        <path d="M88 174 L132 174 L145 245 L112 232 L80 250 Z" />
+        <path d="M72 162 L145 142 L148 147 L74 168 Z" fill="#d4af37" />
+        <!-- Tangan Bersendi Wayang -->
+        <path d="M135 120 L165 148 L152 186 L144 182 L154 150 L130 130 Z" />
+        <path d="M82 122 L54 154 L66 190 L74 186 L64 156 L86 132 Z" />
+      </g>
+    </svg>
+
+    <!-- Watak Wayang Kulit Kanan (Pohon Beringin / Gunungan & Watak) -->
+    <svg class="wayang-right" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="170" r="95" fill="rgba(255, 200, 90, 0.16)" />
+      <rect x="107" y="220" width="6" height="120" fill="#120904" />
+      <!-- Siluet Gunungan / Pohon Beringin Wayang Kulit -->
+      <g fill="#160b05" stroke="#d4af37" stroke-width="1.3">
+        <path d="M110 25 C145 85, 172 145, 165 225 L55 225 C48 145, 75 85, 110 25 Z" />
+        <!-- Ukiran Dahan Pohon Beringin di Dalam Gunungan -->
+        <path d="M110 55 L110 215 M110 95 L82 120 M110 95 L138 120 M110 135 L74 165 M110 135 L146 165 M110 175 L80 200 M110 175 L140 200" stroke="#d4af37" stroke-width="1.6" fill="none" />
+        <circle cx="110" cy="80" r="6" fill="#d4af37" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- KONTENA UTAMA -->
+  <div class="app-container">
+    <div class="header">
+      <div class="header-title-wrap">
+        <!-- Ikon Pelita Minyak Tanah Klasik (Dengan Sumbu & Api Berkelip) -->
+        <svg width="46" height="52" viewBox="0 0 60 68" xmlns="http://www.w3.org/2000/svg" title="Pelita Minyak Klasik">
+          <!-- Cahaya Pelita -->
+          <circle class="pelita-glow" cx="30" cy="18" r="18" fill="rgba(255, 215, 90, 0.55)" />
+          <!-- Api Pelita -->
+          <path class="pelita-flame" d="M30 4 C36 13, 37 21, 30 25 C23 21, 24 13, 30 4 Z" fill="#ff9d00" />
+          <path class="pelita-flame" d="M30 9 C33 15, 34 20, 30 23 C26 20, 27 15, 30 9 Z" fill="#fff59d" />
+          <!-- Sumbu Pelita -->
+          <rect x="28.5" y="24" width="3" height="6" fill="#1c1108" />
+          <!-- Badan Bekas Minyak Tanah (Tembaga / Tanah Liat) -->
+          <path d="M14 32 Q30 27 46 32 L42 46 Q30 51 18 46 Z" fill="#d4af37" stroke="#5c3a11" stroke-width="1.5" />
+          <!-- Tapak Pelita -->
+          <path d="M24 48 L36 48 L41 60 L19 60 Z" fill="#b08828" stroke="#5c3a11" stroke-width="1.5" />
+          <rect x="15" y="60" width="30" height="4" rx="2" fill="#8c6819" />
+        </svg>
+
+        <div>
+          <h1>Warisan Tradisi: SPM Quest</h1>
+          <div class="header-sub">English Grammar & Reading • Tingkatan 5</div>
+        </div>
+      </div>
+
+      <span class="badge">15 Tugasan • 2x Cubaan</span>
+    </div>
+
+    <div class="content">
+      <!-- SCREEN 1: LOGIN -->
+      <div id="login-screen" class="login-box">
+        <h2>Selamat Datang,
